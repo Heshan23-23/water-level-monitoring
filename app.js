@@ -355,3 +355,17 @@ el.liveDate.textContent = new Intl.DateTimeFormat([], {
   day: "2-digit",
   month: "short",
 }).format(new Date());
+
+const navItems = Array.from(document.querySelectorAll(".nav-item"));
+
+function setActiveNav(sectionId) {
+  navItems.forEach((item) => {
+    item.classList.toggle("active", item.dataset.section === sectionId);
+  });
+}
+
+navItems.forEach((item) => {
+  item.addEventListener("click", () => {
+    setActiveNav(item.dataset.section);
+  });
+});
