@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IoT Water Tank Dashboard</title>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Firebase compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="Abans Auto water monitoring home">
+      <img src="assets/abans-auto-white.png" alt="Abans Auto" />
+    </a>
+
+    <nav class="nav" aria-label="Primary navigation">
+      <span class="nav-label">Workspace</span>
+      <a class="nav-item active" href="#">
+        <span class="nav-icon">01</span>
+        <span>Live overview</span>
+      </a>
+      <a class="nav-item" href="#tank-history">
+        <span class="nav-icon">02</span>
+        <span>Level history</span>
+      </a>
+      <a class="nav-item" href="#motor-log">
+        <span class="nav-icon">03</span>
+        <span>Motor activity</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="live-dot"></span>
+      <div>
+        <small>System status</small>
+        <strong id="connStatus">Connecting…</strong>
+      </div>
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <header class="workspace-header">
+      <div>
+        <p class="eyebrow">ABANS AUTO / FACILITY 04</p>
+        <h1>Water operations</h1>
+      </div>
+      <div class="header-meta">
+        <span id="liveDate">Today</span>
+        <span class="depth-badge">Tank depth · 150 cm</span>
+      </div>
+    </header>
+
+    <section class="overview-grid" aria-label="Live tank overview">
+      <article class="tank-panel tank-one">
+        <div class="tank-heading">
+          <div>
+            <span class="tank-index">TANK / 01</span>
+            <h2>Supply reservoir</h2>
+          </div>
+          <span class="tank-state">Live</span>
+        </div>
+        <div class="tank-reading">
+          <div class="tank-visual" id="tank1Visual" aria-label="Tank 1 level">
+            <div class="tank-fill" id="tank1Fill"></div>
+            <div class="tank-scale" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="reading-copy">
+            <strong id="tank1Current">-- cm</strong>
+            <span id="tank1Percent">-- %</span>
+            <small>Current water level</small>
+          </div>
+        </div>
+      </article>
+
+      <article class="tank-panel tank-two">
+        <div class="tank-heading">
+          <div>
+            <span class="tank-index">TANK / 02</span>
+            <h2>Secondary tank</h2>
+          </div>
+          <span class="tank-state">Live</span>
+        </div>
+        <div class="tank-reading">
+          <div class="tank-visual" id="tank2Visual" aria-label="Tank 2 level">
+            <div class="tank-fill" id="tank2Fill"></div>
+            <div class="tank-scale" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="reading-copy">
+            <strong id="tank2Current">-- cm</strong>
+            <span id="tank2Percent">-- %</span>
+            <small>Current water level</small>
+          </div>
+        </div>
+      </article>
+
+      <aside class="motor-panel">
+        <div class="motor-head">
+          <span>MOTOR / PUMP</span>
+          <span class="motor-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <strong id="motorStatus">OFF</strong>
+        <div class="motor-divider"></div>
+        <small>Running time today</small>
+        <span class="motor-time" id="motorTotalToday">0h 0m 0s</span>
+      </aside>
+    </section>
+
+    <section class="history-section" id="tank-history">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">RECENT SAMPLES</p>
+          <h2>Level history</h2>
+        </div>
+        <div class="chart-legend">
+          <span><i class="legend-primary"></i>Tank 01</span>
+          <span><i class="legend-secondary"></i>Tank 02</span>
+        </div>
+      </div>
+      <div class="chart-grid">
+        <article class="chart-panel">
+          <span class="chart-kicker">Supply reservoir</span>
+          <canvas id="tank1Chart"></canvas>
+        </article>
+        <article class="chart-panel">
+          <span class="chart-kicker">Secondary tank</span>
+          <canvas id="tank2Chart"></canvas>
+        </article>
+      </div>
+    </section>
+
+    <section class="log-section" id="motor-log">
+      <div class="section-heading log-heading">
+        <div>
+          <p class="eyebrow">PUMP RECORD</p>
+          <h2>Motor activity</h2>
+        </div>
+        <button id="clearLogBtn" class="clear-btn">Clear record</button>
+      </div>
+      <p class="section-note">Runs are inferred from Tank 1 level changes.</p>
+      <div class="table-wrap">
+        <table id="motorLogTable">
+          <thead>
+            <tr>
+              <th>Run</th>
+              <th>Start</th>
+              <th>Finish</th>
+              <th>Duration</th>
+            </tr>
+          </thead>
+          <tbody id="motorLogBody">
+            <tr><td colspan="4" class="empty">No motor runs recorded yet…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="firebase-config.js"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>
